@@ -58,12 +58,15 @@ Perhitungan harga ada di **dua tempat**:
 | Browser | `public/js/harga.js` | Menampilkan rincian harga ke pembeli |
 | Server | `lib/hitung.js` | Menghitung ulang dan memeriksa total sebelum pesanan disimpan |
 
-Urutan perhitungan:
+Urutan perhitungan (jika pembeli mencentang **Saya mahasiswa UMM**):
 
 1. **Subtotal** = jumlah (harga × jumlah) semua item
-2. **Pajak** = 10% × subtotal, dibulatkan ke rupiah terdekat
-3. **Biaya layanan** = Rp2.000 per pesanan
-4. **Total** = subtotal + pajak + biaya layanan
+2. **Diskon mahasiswa** = 10% dari subtotal, dibulatkan ke bawah dan maksimal Rp10.000
+3. **Pajak** = 10% × (subtotal − diskon), dibulatkan ke rupiah terdekat
+4. **Biaya layanan** = Rp2.000 per pesanan dan tidak didiskon
+5. **Total** = subtotal − diskon + pajak + biaya layanan
+
+Jika kotak mahasiswa tidak dicentang, diskon bernilai Rp0 dan pesanan mengikuti perhitungan biasa.
 
 ---
 
